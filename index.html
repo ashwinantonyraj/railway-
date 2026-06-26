@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMATS Railway Reservation</title>
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="logo-area" id="logo-home">
+                <img src="assets/simats-logo.png" alt="SIMATS Logo" class="header-logo-img">
+                <div class="logo-text-group">
+                    <span class="logo-title">SIMATS Railway Reservation</span>
+                    <span class="logo-subtitle">Saveetha Institute of Medical and Technical Sciences (SIMATS)</span>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <nav class="nav-menu">
+                <a href="#home" class="nav-item active" data-tab="home">Home</a>
+                <a href="#book" class="nav-item" data-tab="book">Book Ticket</a>
+                <a href="#schedule" class="nav-item" data-tab="schedule">Train Schedule</a>
+                <a href="#pnr" class="nav-item" data-tab="pnr">PNR Status</a>
+                <a href="#bookings" class="nav-item" data-tab="bookings">
+                    My Bookings
+                    <span class="badge" id="bookings-count">0</span>
+                </a>
+                <a href="#contact" class="nav-item" data-tab="contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Tabs -->
+    <main class="main-content">
+        
+        <!-- HOME TAB -->
+        <section id="tab-home" class="tab-pane active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="container hero-container">
+                    <div class="hero-text-area">
+                        <span class="hero-badge"><i data-lucide="sparkles"></i> Next-Gen Train Booking</span>
+                        <h1>Welcome to SIMATS Railway Reservation</h1>
+                        <p class="hero-subtitle">Fast, Secure, and Hassle-Free Railway Ticket Booking. Experience seamless travel planning with real-time seat availability and instant confirmation.</p>
+                        <div class="hero-cta-group">
+                            <button class="btn btn-primary btn-lg" onclick="switchTab('book')">
+                                <i data-lucide="search"></i> Find Trains
+                            </button>
+                            <button class="btn btn-outline btn-lg" onclick="switchTab('pnr')">
+                                <i data-lucide="ticket"></i> Check PNR Status
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-image-area">
+                        <div class="hero-campus-card">
+                            <img src="college.jpg" alt="SIMATS Campus" class="hero-campus-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Booking Tooltip (Home level link) -->
+            <div class="quick-book-section container">
+                <div class="card booking-card">
+                    <div class="card-header">
+                        <h2><i data-lucide="search"></i> Quick Ticket Search</h2>
+                        <p>Search and book tickets in seconds</p>
+                    </div>
+                    <form id="quick-search-form" class="search-form-grid">
+                        <div class="form-group">
+                            <label for="qs-from"><i data-lucide="map-pin"></i> From Station</label>
+                            <select id="qs-from" required>
+                                <option value="" disabled selected>Select Source</option>
+                                <option value="Chennai Central">Chennai Central (MAS)</option>
+                                <option value="Bengaluru">Bengaluru (SBC)</option>
+                                <option value="Hyderabad">Hyderabad (HYB)</option>
+                                <option value="Mumbai">Mumbai (CSTM)</option>
+                                <option value="Delhi">Delhi (NDLS)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="qs-to"><i data-lucide="map-pin"></i> To Station</label>
+                            <select id="qs-to" required>
+                                <option value="" disabled selected>Select Destination</option>
+                                <option value="Chennai Central">Chennai Central (MAS)</option>
+                                <option value="Bengaluru">Bengaluru (SBC)</option>
+                                <option value="Hyderabad">Hyderabad (HYB)</option>
+                                <option value="Mumbai">Mumbai (CSTM)</option>
+                                <option value="Delhi">Delhi (NDLS)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="qs-date"><i data-lucide="calendar"></i> Journey Date</label>
+                            <input type="date" id="qs-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="qs-class"><i data-lucide="layers"></i> Class</label>
+                            <select id="qs-class" required>
+                                <option value="Sleeper">Sleeper (SL)</option>
+                                <option value="3A">AC 3 Tier (3A)</option>
+                                <option value="2A">AC 2 Tier (2A)</option>
+                                <option value="1A">AC 1st Class (1A)</option>
+                                <option value="Chair Car">AC Chair Car (CC)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="qs-passengers"><i data-lucide="users"></i> Passengers</label>
+                            <input type="number" id="qs-passengers" min="1" max="6" value="1" required>
+                        </div>
+                        <div class="form-group button-group">
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i data-lucide="search"></i> Search Trains
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section container">
+                <div class="section-header text-center">
+                    <span class="sub-title">Why Choose Us</span>
+                    <h2>Designed for Seamless Travel</h2>
+                    <p>Discover the features that make booking tickets on our platform fast, easy, and secure.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="zap" class="feature-icon"></i>
+                        </div>
+                        <h3>Instant Ticket Booking</h3>
+                        <p>Book tickets within seconds with our optimized and smooth reservation wizard.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="calendar-clock" class="feature-icon"></i>
+                        </div>
+                        <h3>Live Train Schedule</h3>
+                        <p>Access precise schedules, intermediate station halts, and timing details on-demand.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="shield-check" class="feature-icon"></i>
+                        </div>
+                        <h3>Secure Online Payments</h3>
+                        <p>Multiple secure, encrypted payment options including credit cards, net banking, and UPI.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="rotate-ccw" class="feature-icon"></i>
+                        </div>
+                        <h3>Easy Ticket Cancellation</h3>
+                        <p>Change of plans? Cancel your ticket instantly and enjoy hassle-free, automatic refunds.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="message-square" class="feature-icon"></i>
+                        </div>
+                        <h3>SMS & Email Confirmation</h3>
+                        <p>Get automated updates, ticket PDFs, and PNR confirmations sent directly to your phone and inbox.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <i data-lucide="headset" class="feature-icon"></i>
+                        </div>
+                        <h3>24×7 Customer Support</h3>
+                        <p>Our friendly and reliable helpdesk is available round-the-clock to assist with your journey queries.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOK TICKET TAB -->
+        <section id="tab-book" class="tab-pane">
+            <div class="container section-container">
+                <div class="section-header">
+                    <h2>Book Train Tickets</h2>
+                    <p>Find available trains and book seats instantly</p>
+                </div>
+
+                <div class="card booking-search-card">
+                    <form id="book-search-form" class="search-form-grid">
+                        <div class="form-group">
+                            <label for="book-from"><i data-lucide="map-pin"></i> From Station</label>
+                            <select id="book-from" required>
+                                <option value="" disabled selected>Select Source</option>
+                                <option value="Chennai Central">Chennai Central (MAS)</option>
+                                <option value="Bengaluru">Bengaluru (SBC)</option>
+                                <option value="Hyderabad">Hyderabad (HYB)</option>
+                                <option value="Mumbai">Mumbai (CSTM)</option>
+                                <option value="Delhi">Delhi (NDLS)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-to"><i data-lucide="map-pin"></i> To Station</label>
+                            <select id="book-to" required>
+                                <option value="" disabled selected>Select Destination</option>
+                                <option value="Chennai Central">Chennai Central (MAS)</option>
+                                <option value="Bengaluru">Bengaluru (SBC)</option>
+                                <option value="Hyderabad">Hyderabad (HYB)</option>
+                                <option value="Mumbai">Mumbai (CSTM)</option>
+                                <option value="Delhi">Delhi (NDLS)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-date"><i data-lucide="calendar"></i> Journey Date</label>
+                            <input type="date" id="book-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-class"><i data-lucide="layers"></i> Class</label>
+                            <select id="book-class" required>
+                                <option value="Sleeper">Sleeper (SL)</option>
+                                <option value="3A">AC 3 Tier (3A)</option>
+                                <option value="2A">AC 2 Tier (2A)</option>
+                                <option value="1A">AC 1st Class (1A)</option>
+                                <option value="Chair Car">AC Chair Car (CC)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-passengers"><i data-lucide="users"></i> Passengers</label>
+                            <input type="number" id="book-passengers" min="1" max="6" value="1" required>
+                        </div>
+                        <div class="form-group button-group">
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i data-lucide="search"></i> Search Trains
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Available Trains Section -->
+                <div id="search-results-container" class="search-results-section hidden">
+                    <div class="results-header">
+                        <h3>Available Trains</h3>
+                        <p id="results-count-text">Found 0 trains for your route</p>
+                    </div>
+                    
+                    <!-- Table Layout for Desktop -->
+                    <div class="table-responsive desktop-results">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Train No. / Name</th>
+                                    <th>Departure</th>
+                                    <th>Duration / Route</th>
+                                    <th>Arrival</th>
+                                    <th>Available Seats</th>
+                                    <th>Fare</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="desktop-trains-list">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Card Layout for Mobile -->
+                    <div class="mobile-results-cards" id="mobile-trains-list">
+                        <!-- Dynamic cards -->
+                    </div>
+                </div>
+
+                <!-- No Results Alert -->
+                <div id="no-results-alert" class="alert-box info hidden">
+                    <i data-lucide="info"></i>
+                    <div>
+                        <h4>No Trains Found</h4>
+                        <p>We couldn't find any direct trains matching your route. Try switching source and destination, or choosing a different route.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAIN SCHEDULE TAB -->
+        <section id="tab-schedule" class="tab-pane">
+            <div class="container section-container">
+                <div class="section-header">
+                    <h2>Train Schedule</h2>
+                    <p>Check the timetable and routing for all express trains</p>
+                </div>
+
+                <div class="card schedule-search-card">
+                    <div class="schedule-selector-group">
+                        <label for="schedule-select"><i data-lucide="train"></i> Select Train to View Route</label>
+                        <select id="schedule-select" class="form-control select-lg">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card schedule-detail-card hidden" id="schedule-detail-container">
+                    <div class="schedule-detail-header">
+                        <div class="train-main-info">
+                            <h3 id="schedule-train-name">Rajdhani Express (12952)</h3>
+                            <span class="badge badge-primary" id="schedule-train-type">Superfast Express</span>
+                        </div>
+                        <div class="train-route-info">
+                            <span id="schedule-train-route">Delhi (NDLS) &rarr; Mumbai (CSTM)</span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="schedule-table">
+                            <thead>
+                                <tr>
+                                    <th>Stop No.</th>
+                                    <th>Station Name</th>
+                                    <th>Station Code</th>
+                                    <th>Arrival Time</th>
+                                    <th>Departure Time</th>
+                                    <th>Halt</th>
+                                    <th>Day</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule-stations-list">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PNR STATUS TAB -->
+        <section id="tab-pnr" class="tab-pane">
+            <div class="container section-container">
+                <div class="section-header text-center">
+                    <h2>PNR Status Enquiry</h2>
+                    <p>Enter your 10-digit PNR number to check your ticket reservation status</p>
+                </div>
+
+                <div class="card pnr-search-card">
+                    <form id="pnr-search-form" class="pnr-form-inline">
+                        <div class="input-icon-group">
+                            <i data-lucide="ticket" class="input-icon"></i>
+                            <input type="text" id="pnr-number-input" placeholder="Enter 10-Digit PNR Number" maxlength="10" minlength="10" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i data-lucide="search"></i> Check Status
+                        </button>
+                    </form>
+                    <p class="pnr-helper-text">Sample PNR for testing will be generated after booking. You can also try searching "1234567890" for a pre-loaded ticket.</p>
+                </div>
+
+                <!-- PNR Result Ticket -->
+                <div id="pnr-result-container" class="pnr-result-section hidden">
+                    <!-- Ticket Layout -->
+                    <div class="ticket-card" id="printable-ticket">
+                        <div class="ticket-header">
+                            <div class="ticket-logo">
+                                <i data-lucide="train"></i>
+                                <span>RAILWAY BOARDING PASS</span>
+                            </div>
+                            <div class="ticket-pnr-badge">
+                                <span>PNR NO:</span>
+                                <strong id="ticket-pnr-value">4328905432</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="ticket-main-grid">
+                            <div class="ticket-train-info">
+                                <span class="label">TRAIN NO & NAME</span>
+                                <h3 id="ticket-train-info-text">12952 - Rajdhani Express</h3>
+                            </div>
+                            
+                            <div class="ticket-journey-route">
+                                <div class="station-block">
+                                    <h4 id="ticket-from-code">NDLS</h4>
+                                    <span class="station-name" id="ticket-from-name">Delhi</span>
+                                    <span class="time" id="ticket-departure-time">16:55</span>
+                                </div>
+                                <div class="journey-arrow">
+                                    <i data-lucide="arrow-right"></i>
+                                    <span class="class-badge" id="ticket-class-badge">3A</span>
+                                </div>
+                                <div class="station-block">
+                                    <h4 id="ticket-to-code">CSTM</h4>
+                                    <span class="station-name" id="ticket-to-name">Mumbai</span>
+                                    <span class="time" id="ticket-arrival-time">08:35</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ticket-divider">
+                            <div class="circle left"></div>
+                            <div class="dashed-line"></div>
+                            <div class="circle right"></div>
+                        </div>
+
+                        <div class="ticket-details-grid">
+                            <div>
+                                <span class="label">DATE OF JOURNEY</span>
+                                <strong id="ticket-date">28 Jun 2026</strong>
+                            </div>
+                            <div>
+                                <span class="label">TOTAL PASSENGERS</span>
+                                <strong id="ticket-passenger-count">2</strong>
+                            </div>
+                            <div>
+                                <span class="label">TOTAL FARE</span>
+                                <strong id="ticket-fare">₹4,200</strong>
+                            </div>
+                            <div>
+                                <span class="label">BOOKING STATUS</span>
+                                <span class="status-badge cnf" id="ticket-status-badge">CNF (Confirmed)</span>
+                            </div>
+                        </div>
+
+                        <div class="ticket-passengers-section">
+                            <span class="label">PASSENGER DETAILS</span>
+                            <table class="ticket-passengers-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Gender</th>
+                                        <th>Coach / Berth No.</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ticket-passengers-list">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="ticket-footer">
+                            <div class="ticket-instructions">
+                                <p><i data-lucide="info" class="inline-icon"></i> Please carry a valid original Photo ID proof during the journey.</p>
+                            </div>
+                            <div class="ticket-barcode">
+                                <div class="barcode-lines"></div>
+                                <span class="barcode-text" id="ticket-barcode-text">PNR-4328905432</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-actions">
+                        <button class="btn btn-outline" onclick="window.print()">
+                            <i data-lucide="printer"></i> Print Ticket
+                        </button>
+                        <button class="btn btn-danger hidden" id="ticket-cancel-btn">
+                            <i data-lucide="trash-2"></i> Cancel Ticket
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PNR Error Alert -->
+                <div id="pnr-error-alert" class="alert-box danger hidden">
+                    <i data-lucide="alert-circle"></i>
+                    <div>
+                        <h4>PNR Not Found</h4>
+                        <p>The PNR number you entered is invalid or does not exist in our system. Please check the 10-digit number and try again.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY BOOKINGS TAB -->
+        <section id="tab-bookings" class="tab-pane">
+            <div class="container section-container">
+                <div class="section-header">
+                    <h2>My Bookings</h2>
+                    <p>Manage and track your booked train tickets</p>
+                </div>
+
+                <div id="bookings-empty-state" class="card empty-state-card text-center">
+                    <div class="empty-icon-wrapper">
+                        <i data-lucide="ticket"></i>
+                    </div>
+                    <h3>No Active Bookings</h3>
+                    <p>You haven't booked any tickets yet. Head over to the Book Ticket tab to plan your journey!</p>
+                    <button class="btn btn-primary" onclick="switchTab('book')">
+                        <i data-lucide="search"></i> Search & Book Trains
+                    </button>
+                </div>
+
+                <div id="bookings-list" class="bookings-grid hidden">
+                    <!-- Dynamic bookings cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT TAB -->
+        <section id="tab-contact" class="tab-pane">
+            <div class="container section-container">
+                <div class="section-header text-center">
+                    <h2>Get in Touch</h2>
+                    <p>Have questions about your booking? Our team is here to help you 24/7.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info-column">
+                        <div class="card contact-info-card">
+                            <h3>Contact Information</h3>
+                            <p class="contact-desc">Reach out to us directly for urgent reservation queries or corporate assistance.</p>
+                            
+                            <div class="contact-detail-item">
+                                <div class="icon-box">
+                                    <i data-lucide="phone"></i>
+                                </div>
+                                <div>
+                                    <span class="detail-label">Helpline Number</span>
+                                    <strong class="detail-value">+1800-456-TRAIN (8724)</strong>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="icon-box">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <div>
+                                    <span class="detail-label">Support Email</span>
+                                    <strong class="detail-value">support@railwayreservation.gov</strong>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-item">
+                                <div class="icon-box">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <div>
+                                    <span class="detail-label">Headquarters</span>
+                                    <strong class="detail-value">Rail Bhavan, Sansad Marg, New Delhi, India</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-column">
+                        <div class="card contact-form-card">
+                            <h3>Send Us a Message</h3>
+                            <form id="contact-form">
+                                <div class="form-row-2">
+                                    <div class="form-group">
+                                        <label for="contact-name">Full Name</label>
+                                        <input type="text" id="contact-name" placeholder="John Doe" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contact-email">Email Address</label>
+                                        <input type="email" id="contact-email" placeholder="john@example.com" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-subject">Subject</label>
+                                    <input type="text" id="contact-subject" placeholder="Question regarding PNR status" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-message">Message</label>
+                                    <textarea id="contact-message" rows="5" placeholder="Write your message here..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i data-lucide="send"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand-column">
+                <div class="logo-area footer-logo-area">
+                    <img src="assets/simats-logo.png" alt="SIMATS Logo" class="footer-logo-img">
+                    <div class="logo-text-group">
+                        <span class="logo-title footer-logo-title">SIMATS Railway Reservation</span>
+                        <span class="logo-subtitle footer-logo-subtitle">Saveetha Institute of Medical and Technical Sciences (SIMATS)</span>
+                    </div>
+                </div>
+                <p class="footer-desc">Fast, secure, and hassle-free railway booking system. Built to satisfy your academic and travel project needs with high-performance interactive interfaces.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="Linkedin"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home" onclick="switchTab('home')">Home</a></li>
+                    <li><a href="#book" onclick="switchTab('book')">Book Ticket</a></li>
+                    <li><a href="#schedule" onclick="switchTab('schedule')">Train Schedule</a></li>
+                    <li><a href="#pnr" onclick="switchTab('pnr')">PNR Status</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-column">
+                <h4>Support & Policies</h4>
+                <ul class="footer-links">
+                    <li><a href="#contact" onclick="switchTab('contact')">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#contact" onclick="switchTab('contact')">Contact Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact-column">
+                <h4>Contact Info</h4>
+                <p><i data-lucide="phone" class="inline-icon"></i> Toll Free: 1800-456-8724</p>
+                <p><i data-lucide="mail" class="inline-icon"></i> support@railwayreservation.gov</p>
+                <p><i data-lucide="clock" class="inline-icon"></i> 24x7 Customer Helpline</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <div class="footer-copyright-info">
+                    <p>&copy; 2026 SIMATS Railway Reservation System</p>
+                    <p>Department of Computer Science and Engineering</p>
+                    <p>Saveetha Institute of Medical and Technical Sciences (SIMATS)</p>
+                </div>
+                <p>Designed with <i data-lucide="heart" class="heart-icon inline-icon"></i> for excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal-overlay hidden" id="booking-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Passenger Information</h3>
+                <button class="modal-close-btn" id="close-booking-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="booking-summary-banner">
+                    <div class="summary-item">
+                        <span class="summary-label">Train:</span>
+                        <strong id="modal-train-info">Rajdhani Express (12952)</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Route:</span>
+                        <strong id="modal-route-info">Delhi &rarr; Mumbai</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Class / Date:</span>
+                        <strong id="modal-class-date-info">3A | 2026-06-28</strong>
+                    </div>
+                </div>
+                
+                <form id="passenger-details-form">
+                    <div id="passengers-inputs-container">
+                        <!-- Dynamic passenger forms will be added here based on Passenger Count -->
+                    </div>
+
+                    <div class="fare-breakdown-box">
+                        <div class="fare-row">
+                            <span>Base Fare (per passenger)</span>
+                            <strong id="modal-base-fare">₹2,100</strong>
+                        </div>
+                        <div class="fare-row">
+                            <span>No. of Passengers</span>
+                            <strong id="modal-passenger-count">x 1</strong>
+                        </div>
+                        <div class="fare-divider"></div>
+                        <div class="fare-row total">
+                            <span>Total Amount Payable</span>
+                            <strong id="modal-total-fare">₹2,100</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" id="cancel-booking-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i data-lucide="check-circle-2"></i> Confirm & Pay
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING SUCCESS MODAL -->
+    <div class="modal-overlay hidden" id="success-modal">
+        <div class="modal-card success-card text-center">
+            <div class="success-icon-wrapper">
+                <i data-lucide="check" class="success-icon"></i>
+            </div>
+            <h2>Booking Confirmed!</h2>
+            <p class="success-message">Your ticket has been booked successfully. A confirmation message and PDF ticket have been sent to your registered contact details.</p>
+            
+            <div class="pnr-display-card">
+                <span>YOUR PNR NUMBER</span>
+                <strong id="success-pnr-value">4328905432</strong>
+            </div>
+
+            <p class="pnr-sub-info">Use this PNR number to check your ticket status or manage your booking anytime.</p>
+
+            <div class="modal-actions center">
+                <button class="btn btn-primary" id="success-pnr-check-btn">
+                    <i data-lucide="file-text"></i> View Boarding Pass
+                </button>
+                <button class="btn btn-outline" id="success-close-btn">
+                    Go to My Bookings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CANCELLATION MODAL -->
+    <div class="modal-overlay hidden" id="cancel-confirm-modal">
+        <div class="modal-card cancel-modal-card">
+            <div class="modal-header">
+                <h3>Cancel Ticket Confirmation</h3>
+                <button class="modal-close-btn" id="close-cancel-modal">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="alert-icon-wrapper danger">
+                    <i data-lucide="alert-triangle"></i>
+                </div>
+                <h3>Are you sure you want to cancel this booking?</h3>
+                <p class="cancel-modal-desc">This action will cancel all passenger tickets associated with PNR <strong id="cancel-modal-pnr">1234567890</strong>. A refund will be initiated to the original payment method within 3-5 business days.</p>
+                
+                <div class="modal-actions center">
+                    <button class="btn btn-outline" id="keep-booking-btn">No, Keep Booking</button>
+                    <button class="btn btn-danger" id="confirm-cancellation-btn">
+                        <i data-lucide="trash-2"></i> Yes, Cancel Ticket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-notification" class="toast hidden">
+        <i data-lucide="info" class="toast-icon"></i>
+        <span id="toast-message">Notification message here</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
